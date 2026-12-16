@@ -307,6 +307,20 @@ Summarize, when appropriate, what was learned, important caveats, unresolved que
 
 Do not automatically execute the suggested next step unless the current request authorizes it.
 
+### Notebook completion gate
+
+Before declaring a notebook task complete, inspect every new or modified code cell and confirm:
+
+- **Runtime feedback:** Any cell expected to take longer than 30 seconds provides staged status messages, periodic elapsed-time updates, or a progress bar that identifies the current stage.
+- **Necessary work:** Each cell performs only the work required for the current analytical question. Filter data early, avoid redundant scans and transformations, reuse already-computed intermediates where appropriate, and remove unused variables or outputs.
+- **Rerun safety:** Re-running a cell from its expected prerequisite state does not duplicate rows, accumulate unintended state, corrupt data, or produce behavior that depends on accidental prior execution.
+- **Determinism:** Repeated execution produces the same analytical state and output when deterministic behavior is expected. Randomness, sampling, plotting state, file writes, and other intentional side effects must use explicit controls or be documented.
+- **Sequential execution:** The notebook has a clear top-to-bottom path that works from a fresh kernel. Cell dependencies are explicit, and later cells do not require hidden state from unrelated execution.
+- **Scope discipline:** The notebook does not add unrequested modeling, infrastructure, caching, preprocessing, or productization.
+- **Verification boundary:** These checks are performed through static inspection when execution is not authorized. Do not execute notebook code solely to complete this gate when the task forbids execution.
+
+If any check fails, the notebook task is not complete. Fix the issue or document the specific intentional exception before handoff.
+
 ## Authorization Boundary
 
 Exploration may involve running analytical code, notebook cells, queries, or experiments when the user's request authorizes that work.
