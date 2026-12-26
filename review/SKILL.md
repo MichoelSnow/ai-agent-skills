@@ -311,6 +311,8 @@ Flag missing tests when the lack of coverage creates meaningful regression risk.
 
 Do not treat "more tests" as inherently better.
 
+For dedicated suite rationalization or test-bloat assessments, use the test-suite-audit skill ; retain the read-only boundary.
+
 ## 12. Use Project-Specific Review Rules When Present
 
 If the repository contains review instructions, framework audits, project rules, or contracts that apply to the requested review, use them for the relevant review path.

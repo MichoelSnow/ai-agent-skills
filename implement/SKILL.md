@@ -251,6 +251,8 @@ If verification cannot be performed, state that limitation.
 
 Do not claim success without evidence.
 
+Before adding, changing, or removing permanent tests as part of implementation, consult the pragmatic-testing skill. Verification does not by itself justify new permanent tests.
+
 ## 12. Finish at the Requested Boundary
 
 Once the authorized work is complete, stop.

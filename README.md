@@ -167,3 +167,89 @@ No skills need to be copied into individual project repositories unless a skill 
 This repository should contain reusable workflows that describe **how an agent should work**.
 
 Project-specific facts, architecture decisions, environment constraints, and repository conventions should remain in the relevant project's `AGENTS.md`, `CLAUDE.md`, or project documentation.
+
+
+## Skill Invocation by Use Case
+
+### 1. Repository-wide test suite audit
+
+**Use Case**: Evaluating whether an existing test suite is proportionate to a project's needs.  
+**Skill**: test-suite-audit
+
+```
+Use the `test-suite-audit` skill to perform a zero-based assessment of this repository's automated test suite.
+
+Assume no automated tests currently exist. Determine the smallest maintainable testing strategy that would provide reasonable confidence given the project's actual functionality, usage, risks, and consequences of failure. Compare that strategy against the existing suite.
+
+Evaluate marginal regression protection, maintenance burden, implementation coupling, redundancy, and existing manual or operational safeguards.
+
+Identify opportunities to retain, simplify, consolidate, replace, or remove tests, as well as any consequential gaps in coverage. Quantify the existing suite and estimated opportunities for reduction where practical.
+
+Do not assume existing tests or documented requirements automatically justify permanent automated coverage. Do not pursue arbitrary reduction targets.
+
+Perform a read-only static audit using application code, test code, documentation, and Git history. Do not execute tests or modify files.
+
+Provide actionable recommendations grouped by functional area, including expected maintenance benefits and protection that would be lost.
+```
+
+### 2. Implementing test suite cleanup
+
+**Use Case**: After reviewing and approving an audit's recommendations.   
+**Skills**: test-suite-audit and pragmatic-testing
+
+
+```
+Use the `test-suite-audit` and `pragmatic-testing` skills to implement the approved test suite cleanup recommendations.
+
+Scope: [functional area or approved recommendations].
+
+Reduce ongoing maintenance costs while preserving meaningful regression protection. Retain valuable existing tests where practical, remove low-value tests, consolidate redundant coverage, and replace implementation-specific assertions only where justified.
+
+Treat proposed test counts as estimates rather than targets. Avoid unnecessary rewrites, complex replacement tests, and new testing infrastructure.
+
+You are authorized to modify and remove tests and associated fixtures within the specified scope. Do not modify production code or unrelated tests.
+
+Perform the work through static analysis. Do not execute tests or troubleshoot the testing environment.
+
+Report the before and after test counts and code volume, behavioral guarantees retained, protection intentionally removed, unresolved concerns, and exact commands for local verification.
+```
+
+
+### 3. Creating or updating tests during development
+
+**Use Case**: Ordinary feature development, refactoring, or bug fixes.  
+**Skills**: pragmatic-testing
+
+```
+Use the `pragmatic-testing` skill to evaluate the testing needs of this change.
+
+Determine whether any permanent automated test additions or modifications are justified by meaningful regression risks and existing coverage.
+
+Prefer existing behavioral coverage and temporary or manual verification where sufficient. Do not create tests merely because code changed. Do not test incidental implementation details or pursue coverage targets.
+
+Make only justified test changes within the scope of the implementation.
+
+Do not execute tests. Provide the appropriate local verification commands and briefly explain any permanent test additions, modifications, or removals.
+```
+
+
+### 4. Diagnosing failing tests
+
+**Use Case**: When you have run tests locally and received failures.  
+**Skills**: pragmatic-testing and debug
+
+```
+Use the `pragmatic-testing` and `debug` skills to investigate the supplied test failures.
+
+Establish intended application behavior independently of the current implementation and test expectations.
+
+For each failure, determine whether it represents a genuine application defect, an intentional behavior change, an obsolete or brittle test, or an environmental issue.
+
+Evaluate whether the failing test still warrants permanent inclusion before recommending its repair.
+
+Do not modify working application behavior solely to satisfy a test. Do not weaken assertions merely to obtain a passing result.
+
+Perform static analysis using the supplied failure output, application code, test code, documented requirements, and relevant Git history.
+
+Do not execute tests or modify files. Report the root cause, supporting evidence, and recommended resolution for each failure or related group of failures.
+```

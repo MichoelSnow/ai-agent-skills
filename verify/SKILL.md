@@ -11,6 +11,8 @@ Make only claims that are supported by appropriate evidence.
 
 Verification is claim-driven, not command-driven. Determine what needs to be established, then use the smallest reliable check that proves it.
 
+Selecting or executing checks does not authorize creating or repairing tests. Use the pragmatic-testing skill when test authoring or maintenance is needed and separately authorized.
+
 ## 1. Identify the Claim
 
 Before verifying, state internally what is actually being claimed.

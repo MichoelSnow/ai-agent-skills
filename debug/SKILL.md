@@ -63,6 +63,8 @@ The loop should be as fast and deterministic as practical.
 
 Do not force a formal reproduction when the issue is already directly observable and the extra ceremony would not improve the diagnosis.
 
+Prefer the cheapest reliable reproduction; consult the pragmatic-testing skill before writing or retaining a new regression test. Temporary reproductions need not be retained. For test failures, use its failure classification before changing expectations or production behavior.
+
 ### 4. Form a small set of evidence-based hypotheses
 
 After gathering enough evidence, identify the most plausible causes.
